@@ -1,11 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+
 import { AppComponent } from './app.component';
+import { PokemonListComponent } from './pokemon-list/pokemon-list.component';
+import { PokemonCardComponent } from './pokemon-card/pokemon-card.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [
-        AppComponent
+        AppComponent,
+        PokemonListComponent,
+        PokemonCardComponent,
       ],
     }).compileComponents();
   });
@@ -22,10 +29,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('Angular-Pokedex');
   });
 
-  it('should render title', () => {
+  it('should render pokemon list', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('Angular-Pokedex app is running!');
+    expect(compiled.querySelector('app-pokemon-list')).toBeTruthy();
   });
 });

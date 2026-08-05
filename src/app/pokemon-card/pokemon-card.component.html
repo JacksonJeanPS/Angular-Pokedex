@@ -1,5 +1,5 @@
 <div class="pokemon-card">
-  <img [src]="pegarImagemPokemon()" alt="">
-  <br>
-  <b>{{pokemon}}</b>
+  <img [src]="imgUrl" [alt]="pokemon + ' #' + numero" />
+  <b>{{ pokemon | titlecase }}</b>
+  <span class="pokemon-number">#{{ numero }}</span>
 </div>

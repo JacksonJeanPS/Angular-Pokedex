@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { PokemonListComponent } from './pokemon-list.component';
+import { PokemonService } from '../services/pokemon.service';
 
 describe('PokemonListComponent', () => {
   let component: PokemonListComponent;
@@ -8,9 +10,10 @@ describe('PokemonListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PokemonListComponent ]
-    })
-    .compileComponents();
+      imports: [HttpClientTestingModule],
+      declarations: [PokemonListComponent],
+      providers: [],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonListComponent);
     component = fixture.componentInstance;

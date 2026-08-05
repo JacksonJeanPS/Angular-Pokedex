@@ -1,20 +1,27 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'app-pokemon-card',
   templateUrl: './pokemon-card.component.html',
-  styleUrls: ['./pokemon-card.component.sass']
+  styleUrls: ['./pokemon-card.component.sass'],
 })
-export class PokemonCardComponent {
+export class PokemonCardComponent implements OnChanges {
   @Input()
   pokemon!: string;
-  @Input ()
+  @Input()
   numero!: number;
 
-  pegarImagemPokemon(){
-    const numeroformatado = this.leadingZero(this.numero);
+  imgUrl = '';
 
-    return `https://assets.pokemon.com/assets/cms2/img/pokedex/detail/${numeroformatado}.png`
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['numero'] || changes['pokemon']) {
+      this.imgUrl = this.buildImageUrl();
+    }
+  }
+
+  private buildImageUrl(): string {
+    const formatted = this.leadingZero(this.numero, 3);
+    return `https://assets.pokemon.com/assets/cms2/img/pokedex/detail/${formatted}.png`;
   }
 
   leadingZero(str: string | number, size = 3): string {

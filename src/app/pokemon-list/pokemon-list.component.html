@@ -1,12 +1,19 @@
-<div class="pokemon-list">
-  <app-pokemon-card
-  *ngFor="let pokemon of pokemonService.pokemons; index as i"
-  [pokemon]="pokemon.name"
-  [numero]= "i + 1"
-  ></app-pokemon-card>
+<div class="pokemon-list" *ngIf="!pokemonService.hasError; else errorTemplate">
+  <div class="loading" *ngIf="pokemonService.isLoading">
+    <p>Carregando Pokémon...</p>
   </div>
-<!--
-<div * ngFor="let pokemon of pokemons">
-  Pokemon: {{ pokemon }}
+
+  <ng-container *ngIf="!pokemonService.isLoading">
+    <app-pokemon-card
+      *ngFor="let pokemon of pokemonService.pokemons; index as i"
+      [pokemon]="pokemon.name"
+      [numero]="i + 1"
+    ></app-pokemon-card>
+  </ng-container>
 </div>
--->
+
+<ng-template #errorTemplate>
+  <div class="loading">
+    <p class="error">{{ pokemonService.errorMessage }}</p>
+  </div>
+</ng-template>
