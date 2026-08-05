@@ -1,34 +1,34 @@
 # Pokédex
 
-An Angular 15 Pokémon Pokédex app built with the [PokéAPI](https://pokeapi.co/). Browse the first 151 Pokémon with sprites, names, and Pokédex numbers.
+Aplicativo Pokédex desenvolvido com [Angular 15](https://angular.io/) e a [PokéAPI](https://pokeapi.co/). Navegue pelos 151 Pokémon originais com sprites, nomes e números da Pokédex.
 
-## Features
+## Funcionalidades
 
-- Browse all 151 original Pokémon
-- Pokémon sprites from the official Pokémon assets
-- Loading state and error handling
-- Responsive card layout
-- Title case formatting for Pokémon names
+- Navegue pelos 151 Pokémon originais
+- Sprites oficiais da Pokémon
+- Estado de carregamento e tratamento de erros
+- Layout responsivo de cards
+- Formatação de nomes com *titlecase*
 
-## Tech Stack
+## Tecnologias
 
 - **Angular** 15
-- **RxJS** 7 — `firstValueFrom` for async HTTP requests
-- **PokéAPI** — free Pokémon REST API
+- **RxJS** 7 — `firstValueFrom` para requisições HTTP assíncronas
+- **PokéAPI** — API REST gratuita de Pokémon
 
-## Development
+## Desenvolvimento
 
 ```bash
-npm install          # Install dependencies
-ng serve             # Start dev server at http://localhost:4200
-ng test              # Run unit tests
-ng build             # Build for production
+npm install        # Instala as dependências
+ng serve           # Inicia o servidor em http://localhost:4200
+ng test            # Executa os testes unitários
+ng build           # Compila para produção
 ```
 
-## Deployment
+## Implantado
 
-Deployed to [GitHub Pages](https://jacksonjeanps.github.io/Angular-Pokedex/).
+Disponível em [GitHub Pages](https://jacksonjeanps.github.io/Angular-Pokedex/).
 
 ```bash
-npm run deploy       # Build and deploy to GitHub Pages (gh-pages branch)
+npm run deploy     # Compila e implanta no GitHub Pages (branch gh-pages)
 ```
